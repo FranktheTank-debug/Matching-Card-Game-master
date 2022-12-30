@@ -4,7 +4,7 @@ dict = [{ number: 1, picturePath: './pictures/card-pictures/Ace-of-clubs.png', u
 { number: 3, picturePath: './pictures/card-pictures/Ace-of-hearts.png', used: 0 },
 { number: 4, picturePath: './pictures/card-pictures/Ace-of-spades.png', used: 0 }]
 
-let noUse = false
+let amountOfCards = 0;
 let pic = ''
 let cardSelected = []
 let score = 0
@@ -33,7 +33,7 @@ const addingSelection = (coverButtonId) => {
         if(cardSelected.length === 2){
             checkingSelection()
         }
-    }, 1000)
+    }, 800)
    
 }
 
@@ -41,10 +41,11 @@ const addingSelection = (coverButtonId) => {
 //view
 
 const render = () => {
+    console.log('Rerendering')
     const cardGrid = document.getElementById('cardGrid')
     const page = document.getElementById('page')
-
-    let amountOfCards = 0;
+    score = 0
+    amountOfCards = 0
     while (amountOfCards < dict.length *2) {
         pic = ''
         amountOfCards += 1
@@ -73,6 +74,8 @@ const render = () => {
     scoreDisplay.innerText = score
     scoreDisplay.id = 'scoreDisplay'
     cardGrid.appendChild(scoreDisplay)
+
+    
 }
 
 //Controll
@@ -99,6 +102,20 @@ const checkingSelection = () => {
     }
     cardSelected = []
     buttonsChanged = []
+    scoreCheck()
+}
+
+const scoreCheck = () => {
+    console.log('scoreCheck activated')
+    if(score === amountOfCards/2){
+        document.getElementById('victoryModalContainer').style.opacity = 1
+    }else{
+        console.log('bruh')
+    }
+}
+
+const tryAgain = () =>{
+    window.location.reload()
 }
 
 render()
