@@ -9,6 +9,7 @@ let pic = ''
 let cardSelected = []
 let score = 0
 let buttonsChanged = []
+let lives = 3
 
 const randomImage = () => {
     let randNum = Math.floor(Math.random() * dict.length) + 1
@@ -71,9 +72,14 @@ const render = () => {
     }
     
     const scoreDisplay = document.createElement('p')
-    scoreDisplay.innerText = score
+    scoreDisplay.innerText = `Score: ${score}`
     scoreDisplay.id = 'scoreDisplay'
     cardGrid.appendChild(scoreDisplay)
+
+    const livesDisplay = document.createElement('p')
+    livesDisplay.innerText = `Lives: ${lives}`
+    livesDisplay.id = 'livesDisplay'
+    cardGrid.appendChild(livesDisplay)
 
     
 }
@@ -93,24 +99,26 @@ const checkingSelection = () => {
     if(cardSelected[0].src === cardSelected[1].src){
         score += 1
         alert('Great Job')
-        document.getElementById('scoreDisplay').innerText = score
+        document.getElementById('scoreDisplay').innerText = `Score: ${score}`
     }else{
+        lives -=1
         alert('That aint it chief')
+        document.getElementById('livesDisplay').innerText = `Lives: ${lives}`
         buttonsChanged.forEach(button => {
             button.style.opacity = 1
         })
     }
     cardSelected = []
     buttonsChanged = []
-    scoreCheck()
+    check()
 }
 
-const scoreCheck = () => {
+const check = () => {
     console.log('scoreCheck activated')
     if(score === amountOfCards/2){
         document.getElementById('victoryModalContainer').style.opacity = 1
-    }else{
-        console.log('bruh')
+    }else if(lives === 0){
+        document.getElementById('gameOverModalContainer').style.opacity = 1
     }
 }
 

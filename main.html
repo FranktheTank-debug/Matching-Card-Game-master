@@ -15,7 +15,7 @@
                 width:100%;
                 height:100%;
             }
-            #victoryModalContainer{
+            .modal-container{
                 opacity:0;
                 margin-top:100px;
                 display:flex;
@@ -31,19 +31,28 @@
             #victoryModal{
                 z-index: 100;
             }
-            #Ht{
+            .Ht{
                 margin-top:40px;
                 margin-bottom:25px;
                 font-size:64px;
-                color:greenyellow;
                 text-shadow: 2px 2px 2px rgba(0,0,0,.75);
-
             }
-            #Sh{
+            .Sh{
                 font-size:36px;
-                color:yellow;
                 text-shadow: 2px 2px 2px rgba(0,0,0,.75);
                 margin-bottom:55px;
+            }
+            #VHt{
+                color:greenyellow;
+            }
+            #GoHt{
+                color:red
+            }
+            #GoSh{
+                color:red
+            }
+            #VSh{
+                color:yellow;
             }
             .modal button{
                 padding-top:10px;
@@ -102,9 +111,16 @@
     </head>
     <body>
         <div class="modal" >
-            <div id="victoryModalContainer">
-                <p id="Ht">Great Job</p>
-                <p id="Sh">You Won!</p>
+            <div class='modal-container' id="victoryModalContainer">
+                <p class = 'Ht'id="VHt">Great Job</p>
+                <p class = 'Sh'id="VSh">You Won!</p>
+                <button onclick="tryAgain()">Try again?</button>
+            </div>
+        </div>
+        <div class="modal" >
+            <div class='modal-container' id="gameOverModalContainer">
+                <p class = 'Ht'id="GoHt">Game Over</p>
+                <p class = 'Sh'id="GoSh">You Lost.</p>
                 <button onclick="tryAgain()">Try again?</button>
             </div>
         </div>
