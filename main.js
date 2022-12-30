@@ -6,6 +6,9 @@ dict = [{ number: 1, picturePath: './pictures/card-pictures/Ace-of-clubs.png', u
 
 let noUse = false
 let pic = ''
+let cardSelected = []
+let score = 0
+let buttonsChanged = []
 
 const randomImage = () => {
     let randNum = Math.floor(Math.random() * dict.length) + 1
@@ -22,23 +25,80 @@ const randomImage = () => {
     })
 }
 
+const addingSelection = (coverButtonId) => {
+    let array = coverButtonId.split(' ')
+    let element = document.getElementById('card ' + array[1])
+    cardSelected.push(element)
+    setTimeout(() => {
+        if(cardSelected.length === 2){
+            checkingSelection()
+        }
+    }, 1000)
+   
+}
+
 
 //view
 
 const render = () => {
     const cardGrid = document.getElementById('cardGrid')
+    const page = document.getElementById('page')
 
     let amountOfCards = 0;
     while (amountOfCards < dict.length *2) {
         pic = ''
         amountOfCards += 1
-        let element = document.createElement('img')
-        element.id = 'Card ' + amountOfCards
+
+
+        const cardDiv = document.createElement('div')
+        cardDiv.id = 'cardCover' + amountOfCards
+        cardDiv.className = 'card-divs'
+        cardGrid.appendChild(cardDiv)
+
+        const element = document.createElement('img')
+        element.id = 'card ' + amountOfCards
         randomImage()
         element.src = pic
         element.className = 'card'
-        cardGrid.appendChild(element)
+        cardDiv.appendChild(element)
+
+        const cardCover = document.createElement('div')
+        cardCover.id = "cardButton " + amountOfCards
+        cardCover.className = 'card-covers'
+        cardDiv.appendChild(cardCover)
+        cardCover.onclick = reveal
     }
+    
+    const scoreDisplay = document.createElement('p')
+    scoreDisplay.innerText = score
+    scoreDisplay.id = 'scoreDisplay'
+    cardGrid.appendChild(scoreDisplay)
+}
+
+//Controll
+
+const reveal = (event) => {
+    const coverButton = event.target
+    const coverButtonId = coverButton.id
+    console.log('opacity is being changed on' + coverButton.id)
+    coverButton.style.opacity = 0
+    buttonsChanged.push(coverButton)
+    addingSelection(coverButtonId)
+}
+
+const checkingSelection = () => {
+    if(cardSelected[0].src === cardSelected[1].src){
+        score += 1
+        alert('Great Job')
+        document.getElementById('scoreDisplay').innerText = score
+    }else{
+        alert('That aint it chief')
+        buttonsChanged.forEach(button => {
+            button.style.opacity = 1
+        })
+    }
+    cardSelected = []
+    buttonsChanged = []
 }
 
 render()
