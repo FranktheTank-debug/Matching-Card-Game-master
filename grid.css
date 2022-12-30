@@ -1,0 +1,38 @@
+.cards{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: 200px 200px;
+    row-gap: 10px;
+    column-gap: 10px;
+}
+.card-divs{
+    display:flex;
+    align-items: center;
+    justify-content: center;
+}
+.cards img{
+    position:absolute;
+    width:100px;
+    height:100px;
+}
+.card-covers{
+    position:relative;
+    display:inline-block;
+    left: 0;
+    right:0;
+    top:0;
+    bottom:0;
+    width:100px;
+    height:100px;
+    background-color: black;
+    z-index: 1;
+    transition: opacity .25s;
+    cursor:pointer;
+    transition: all .5s;
+}
+.card-covers:hover{
+    padding-bottom:10px;
+    padding-top:10px;
+    padding-left:8px;
+    padding-right:8px;
+}
